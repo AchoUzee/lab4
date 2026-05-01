@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hacker in Bhutan | Learn Coding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1rem 5%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1e293b;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .nav-menu li a:hover {
+            color: #3b82f6;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3b82f6;
+            background: #eff6ff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #f97316;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #ea580c;
+            transform: translateY(-3px);
+        }
+
+        main {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .intro-text {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .intro-text h2 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #475569;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+            font-size: 1.35rem;
+        }
+
+        .card-content p {
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .footer-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: #3b82f6;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+        }
+
+        /* Tablet Breakpoint (max-width: 1024px) */
+        @media (max-width: 1024px) {
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Mobile Breakpoint (max-width: 768px) */
+        @media (max-width: 768px) {
+            .site-header {
+                flex-direction: column-reverse;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .nav-menu {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .logo {
+                align-self: center;
+            }
+            .hero-banner {
+                padding: 3rem 1rem;
+            }
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .cta-button {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .intro-text h2 {
+                font-size: 1.6rem;
+            }
+            main {
+                padding: 0 1rem;
+            }
+            .footer-nav {
+                gap: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Small Mobile (max-width: 480px) */
+        @media (max-width: 480px) {
+            .nav-menu {
+                gap: 0.8rem;
+            }
+            .nav-menu li a {
+                font-size: 0.85rem;
+            }
+            .logo {
+                font-size: 1.2rem;
+                padding: 0.4rem 1rem;
+            }
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Resources</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="logo">
+            <h1>HACKER</h1>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>Learn Coding Today</h1>
+            <p>Expert guidance, real-world skills, and a roadmap to success in the fastest-growing industry.</p>
+            <a href="#" class="cta-button">Get Started →</a>
+        </div>
+    </section>
+
+    <main>
+        <div class="intro-text">
+            <h2>Top Tech Courses</h2>
+            <p>Choose your path from the most in-demand IT roles. Each career offers competitive salaries, remote opportunities, and continuous growth.</p>
+        </div>
+
+        <div class="cards-container">
+            <div class="card">
+                <img class="card-image" src="images/software-dev.jpeg" alt="Software Developer">
+                <div class="card-content">
+                    <h3>Software Developer</h3>
+                    <p>Build applications using Python, Java, and JavaScript. High demand, great pay.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img class="card-image" src="images/cybersecurity.jpeg" alt="Cybersecurity">
+                <div class="card-content">
+                    <h3>Cybersecurity Analyst</h3>
+                    <p>Protect organizations from threats and implement security strategies.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img class="card-image" src="images/data-science.jpeg" alt="Data Science">
+                <div class="card-content">
+                    <h3>Data Scientist</h3>
+                    <p>Analyze big data and build machine learning models for insights.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-nav">
+            <a href="#">Home</a>
+            <a href="#">Careers</a>
+            <a href="#">Resources</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+        <p>© 2026 IT Hacker | All rights reserved. Your journey to tech success starts here.</p>
+    </footer>
+
+</body>
+</html>
